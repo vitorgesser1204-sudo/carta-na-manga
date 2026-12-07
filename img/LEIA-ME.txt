@@ -1,0 +1,5 @@
+Esta pasta contém as artes das cartas.
+- carta-verso.png: verso pixel art roxo e dourado fornecido para o projeto.
+- teddy-frente.png: primeira face de carta fornecida para o projeto.
+
+Para adicionar outras faces, coloque os arquivos aqui e inclua cada uma no array DECK, no início de script.js.

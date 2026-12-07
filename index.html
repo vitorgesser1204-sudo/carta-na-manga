@@ -1,0 +1,236 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#111111">
+  <meta name="description" content="Carta na Manga — um jogo da memória em pixel art.">
+  <title>Carta na Manga — Jogo da Memória</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="script.js" defer></script>
+</head>
+<body>
+  <div class="page-frame">
+    <header class="topbar">
+      <a class="brand" href="#menu" aria-label="Carta na Manga, voltar ao menu" data-go="menu">
+        <span class="brand-mark">♠</span>
+        <span>CARTA <i>NA</i> MANGA</span>
+      </a>
+      <div class="topbar-note">ARCADE MEMORY GAME</div>
+    </header>
+
+    <main id="app" class="app-shell">
+      <!-- MENU PRINCIPAL -->
+      <section id="screen-menu" class="screen active" aria-labelledby="menu-title">
+        <div class="hero-card pixel-panel">
+          <div class="hero-kicker">UM JOGO DE MEMÓRIA</div>
+          <h1 id="menu-title" class="game-title">CARTA <span>NA MANGA</span></h1>
+          <p class="hero-copy">Memória, estratégia e algumas surpresas escondidas no baralho.</p>
+          <div class="hero-emblem" aria-hidden="true">
+            <div class="emblem-card emblem-back">✦</div>
+            <div class="emblem-card emblem-front">?</div>
+          </div>
+          <div class="menu-actions">
+            <button class="menu-button primary" data-go="setup"><span>▶</span> JOGAR</button>
+            <button class="menu-button" data-go="options"><span>⚙</span> OPÇÕES</button>
+            <button class="menu-button" data-go="tutorial"><span>▤</span> TUTORIAL</button>
+          </div>
+          <p class="version-label">VERSÃO 1.0 — PROJETO INTEGRADO</p>
+        </div>
+      </section>
+
+      <!-- CONFIGURAÇÃO DA PARTIDA -->
+      <section id="screen-setup" class="screen" aria-labelledby="setup-title" hidden>
+        <div class="content-panel pixel-panel narrow-panel">
+          <p class="eyebrow">PREPARE SEU BARALHO</p>
+          <h1 id="setup-title" class="section-title">NOVA PARTIDA</h1>
+
+          <fieldset class="choice-group">
+            <legend>1. Escolha a dificuldade</legend>
+            <label class="choice-card"><input type="radio" name="difficulty" value="free" checked><span class="choice-name">LIVRE</span><span class="choice-desc">Erros ilimitados. Jogue sem pressão.</span></label>
+            <label class="choice-card"><input type="radio" name="difficulty" value="easy"><span class="choice-name">FÁCIL</span><span class="choice-desc">Até 15 erros permitidos.</span></label>
+            <label class="choice-card"><input type="radio" name="difficulty" value="normal"><span class="choice-name">NORMAL</span><span class="choice-desc">Até 10 erros permitidos.</span></label>
+            <label class="choice-card"><input type="radio" name="difficulty" value="hard"><span class="choice-name">DIFÍCIL</span><span class="choice-desc">Até 5 erros permitidos.</span></label>
+          </fieldset>
+
+          <fieldset class="choice-group">
+            <legend>2. Escolha o formato do tabuleiro</legend>
+            <div class="board-options">
+              <label class="board-option"><input type="radio" name="boardSize" value="4x4" checked><span class="mini-grid grid-4x4" aria-hidden="true"></span><strong>4 × 4</strong><small>16 cartas · 8 pares</small></label>
+              <label class="board-option"><input type="radio" name="boardSize" value="5x4"><span class="mini-grid grid-5x4" aria-hidden="true"></span><strong>5 × 4</strong><small>20 cartas · 10 pares</small></label>
+              <label class="board-option"><input type="radio" name="boardSize" value="6x4"><span class="mini-grid grid-6x4" aria-hidden="true"></span><strong>6 × 4</strong><small>24 cartas · 12 pares</small></label>
+            </div>
+          </fieldset>
+
+          <p class="small-note">Os formatos têm uma quantidade par de cartas para que todas tenham um par.</p>
+          <div class="button-row">
+            <button class="action-button secondary" data-go="menu">VOLTAR</button>
+            <button id="start-game" class="action-button">COMEÇAR ▶</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- OPÇÕES -->
+      <section id="screen-options" class="screen" aria-labelledby="options-title" hidden>
+        <div class="content-panel pixel-panel narrow-panel">
+          <p class="eyebrow">AJUSTE A EXPERIÊNCIA</p>
+          <h1 id="options-title" class="section-title">OPÇÕES</h1>
+          <div class="setting-block">
+            <div class="setting-heading"><label for="volume">Volume geral</label><output id="volume-value" for="volume">60%</output></div>
+            <input id="volume" class="range-control" type="range" min="0" max="100" value="60">
+            <button id="test-sound" class="action-button secondary compact-button">TESTAR SOM</button>
+          </div>
+          <div class="setting-block">
+            <span class="setting-label">Tamanho dos textos</span>
+            <div class="segmented-control" role="group" aria-label="Tamanho dos textos">
+              <button data-text-size="small">PEQUENO</button>
+              <button data-text-size="medium" class="selected">MÉDIO</button>
+              <button data-text-size="large">GRANDE</button>
+            </div>
+          </div>
+          <p class="small-note">Os sons desta versão são efeitos originais sintetizados pelo navegador. Nenhum arquivo de música comercial é utilizado.</p>
+          <div class="button-row"><button class="action-button" data-go="menu">VOLTAR AO MENU</button></div>
+        </div>
+      </section>
+
+      <!-- TUTORIAL -->
+      <section id="screen-tutorial" class="screen" aria-labelledby="tutorial-title" hidden>
+        <div class="content-panel pixel-panel tutorial-panel">
+          <p class="eyebrow">COMO JOGAR</p>
+          <h1 id="tutorial-title" class="section-title">TUTORIAL</h1>
+          <div class="tutorial-grid">
+            <article class="tutorial-step"><span class="step-icon">🂠</span><div><h2>1. Vire duas cartas</h2><p>Escolha duas cartas por rodada e tente encontrar imagens iguais.</p></div></article>
+            <article class="tutorial-step"><span class="step-icon">🧠</span><div><h2>2. Memorize as posições</h2><p>Quando as cartas forem diferentes, elas voltarão a ficar escondidas. Lembre-se de onde cada imagem apareceu.</p></div></article>
+            <article class="tutorial-step"><span class="step-icon">💚</span><div><h2>3. Carregue a barra</h2><p>A cada três pares encontrados, você recebe um poder especial. Use o poder disponível no momento certo.</p></div></article>
+            <article class="tutorial-step"><span class="step-icon">🔔</span><div><h2>4. Cuidado com as maldições</h2><p>Existe 12,4% de chance de uma maldição aparecer após uma tentativa. Ela pode embaralhar ou bloquear cartas.</p></div></article>
+            <article class="tutorial-step"><span class="step-icon">🏆</span><div><h2>5. Encontre todos os pares</h2><p>Combine todas as cartas antes de esgotar seus erros permitidos para vencer a partida.</p></div></article>
+          </div>
+          <div class="note-box"><strong>Poderes:</strong> O SUS-pira recupera um erro; O Vidente aponta o par da primeira carta; Vira, virou revela as cartas por alguns segundos; Mais uma vez protege sua próxima tentativa errada; O Olho do Mal aponta cartas que não combinam.<br><strong>Maldições:</strong> O Embaralhamento Sinistro troca cartas escondidas; Virada Mortal revela uma carta aleatória; Bloqueamento impede temporariamente o uso de algumas cartas.</div>
+          <div class="button-row"><button class="action-button" data-go="menu">ENTENDI — VOLTAR</button></div>
+        </div>
+      </section>
+
+      
+<!-- JOGO -->
+<section id="screen-game" class="screen" aria-labelledby="game-title" hidden>
+
+  <div class="game-header">
+    <div>
+      <p class="eyebrow">CARTA NA MANGA</p>
+      <h1 id="game-title" class="section-title game-section-title">
+        ENCONTRE OS PARES
+      </h1>
+    </div>
+  </div>
+
+  <div class="game-layout">
+
+    <!-- TABULEIRO -->
+    <div class="board-wrap">
+      <div id="game-board"
+           class="game-board"
+           aria-label="Tabuleiro de cartas">
+      </div>
+    </div>
+
+    <!-- PAINEL LATERAL -->
+    <aside class="game-sidebar">
+
+      <!-- INDICADORES -->
+      <div class="hud-grid">
+
+        <div class="hud-item">
+          <span class="hud-label">ERROS RESTANTES</span>
+          <strong id="errors-left">∞</strong>
+        </div>
+
+        <div class="hud-item">
+          <span class="hud-label">PARES</span>
+          <strong id="pairs-found">0 / 8</strong>
+        </div>
+
+        <div class="hud-item">
+          <span class="hud-label">TENTATIVAS</span>
+          <strong id="attempts">0</strong>
+        </div>
+
+      </div>
+
+      <!-- PODERES -->
+      <div class="sidebar-panel">
+        <div class="sidebar-title">BARRA DE PODER</div>
+
+        <div class="power-meter">
+          <div id="power-meter-fill"></div>
+        </div>
+
+        <p id="power-meter-label" class="meter-caption">
+          0 / 3 pares
+        </p>
+
+        <div id="power-inventory" class="power-inventory">
+          <p class="empty-inventory">
+            Seus poderes aparecerão aqui.
+          </p>
+        </div>
+      </div>
+
+      <!-- STATUS -->
+      <div class="sidebar-panel status-panel">
+        <div class="sidebar-title">STATUS</div>
+
+        <p id="game-status" aria-live="polite">
+          Vire duas cartas para começar.
+        </p>
+
+        <p class="curse-odds">
+          Chance de maldição: 12,4%
+        </p>
+      </div>
+
+      <!-- SAIR -->
+      <button class="action-button secondary compact-button"
+              id="quit-game">
+        SAIR
+      </button>
+
+    </aside>
+  </div>
+</section>
+
+
+      <!-- RESULTADO -->
+      <section id="screen-result" class="screen" aria-labelledby="result-title" hidden>
+        <div class="content-panel pixel-panel result-panel">
+          <div id="result-icon" class="result-icon">🏆</div>
+          <p id="result-kicker" class="eyebrow">VOCÊ CONSEGUIU!</p>
+          <h1 id="result-title" class="result-title">MISSION COMPLETE.<br><span>RESPECT.</span></h1>
+          <p id="result-message" class="hero-copy">Todos os pares foram encontrados.</p>
+          <p id="result-stats" class="result-stats"></p>
+          <div id="result-actions" class="button-row result-actions" hidden>
+            <button class="action-button secondary" id="back-to-menu">VOLTAR AO MENU</button>
+            <button class="action-button" id="play-again">JOGAR NOVAMENTE</button>
+          </div>
+          <p id="result-wait" class="small-note">Preparando o próximo passo...</p>
+        </div>
+      </section>
+    </main>
+
+    <footer class="footer"><span>© CARTA NA MANGA</span><span>FEITO COM HTML · CSS · JAVASCRIPT</span></footer>
+  </div>
+
+  <!-- JANELA DE PODER / MALDIÇÃO -->
+  <div id="event-overlay" class="event-overlay" aria-hidden="true">
+    <div class="event-card" role="dialog" aria-modal="true" aria-labelledby="event-title">
+      <div id="event-type" class="event-type">PODER CONQUISTADO</div>
+      <div id="event-icon" class="event-icon">✨</div>
+      <h2 id="event-title">O SUS-pira</h2>
+      <p id="event-description">Recupere um erro permitido.</p>
+      <button id="event-confirm" class="action-button">ENTENDI</button>
+    </div>
+  </div>
+
+  <div id="transition-cover" class="transition-cover" aria-hidden="true"></div>
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+</body>
+</html>
